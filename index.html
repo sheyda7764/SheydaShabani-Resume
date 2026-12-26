@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheyda Shabani — Unity Developer</title>
+<meta name="description" content="Sheyda Shabani, Unity and C# developer focused on gameplay systems, maintainable architecture, mobile production, and software quality.">
+<meta name="theme-color" content="#050816">
+<meta property="og:title" content="Sheyda Shabani — Unity Developer">
+<meta property="og:description" content="Commercial mobile games, Unity gameplay systems, C# design patterns and production experience.">
+<style>
+:root{
+ --paper:#050816;--surface:#0f172a;--ink:#e5e7eb;--muted:#9ca3af;--line:rgba(148,163,184,.35);
+ --navy:#020617;--navy2:#10172f;--green:#38bdf8;--lime:#22c55e;--light:rgba(56,189,248,.12);
+ --accent-strong:#0ea5e9;--shadow-soft:0 18px 45px rgba(15,23,42,.9);
+ --radius:20px;--max:1180px;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+ --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;color:var(--ink);background:radial-gradient(circle at top,#111827 0,#020617 52%);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{line-height:1.13}
+ul{padding-left:1.15em;margin:.75rem 0 0}
+li+li{margin-top:.45rem}
+li::marker{color:var(--green)}
+.wrap{max-width:var(--max);width:calc(100% - 72px);margin-inline:auto}
+.skip{position:absolute;left:8px;top:-80px;background:var(--surface);color:var(--ink);padding:10px;z-index:100}
+.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:20;background:linear-gradient(to bottom,rgba(15,23,42,.98),rgba(15,23,42,.82));border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.identity{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:15px;font-weight:750;letter-spacing:-.03em}
+.monogram{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:radial-gradient(circle at 20% 20%,#38bdf8,#1e40af);color:#fff;font:700 15px var(--mono);letter-spacing:-.10em}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650;color:var(--muted)}
+.nav-links a:hover{color:var(--green)}
+.nav-links .contact-nav{padding:9px 16px;border:1px solid rgba(56,189,248,.45);border-radius:8px;color:var(--ink);background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(59,130,246,.25))}
+.nav-links .contact-nav:hover{background:linear-gradient(135deg,rgba(56,189,248,.35),rgba(59,130,246,.55));color:#f9fafb;border-color:var(--green)}
+.hero{padding:72px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.17fr .83fr;gap:54px;align-items:center}
+.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker:before{content:"";width:20px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(52px,7vw,91px);letter-spacing:-.075em;font-weight:800;line-height:.98;margin-bottom:14px}
+.hero-role{background:linear-gradient(to right,#38bdf8,#22c55e);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;font-size:clamp(21px,2.5vw,33px);font-weight:650;letter-spacing:-.045em;line-height:1.25;color:var(--green);margin-bottom:20px}
+.hero-copy{font-size:18px;max-width:600px;color:var(--muted);line-height:1.65}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 19px;border-radius:9px;min-height:46px;font-size:14px;font-weight:750;border:1px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,#38bdf8,#3b82f6);border-color:rgba(56,189,248,.6);color:#0b1120;box-shadow:0 12px 30px rgba(37,99,235,.30)}
+.btn.primary:hover{background:linear-gradient(135deg,#67d3fb,#60a5fa);box-shadow:0 16px 36px rgba(37,99,235,.45)}
+.btn.outline{border-color:var(--line);background:rgba(15,23,42,.9);color:var(--ink)}
+.btn.outline:hover{border-color:var(--green);background:var(--light)}
+.hero-panel{background:var(--navy);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.hero-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,rgba(56,189,248,.15),transparent 58%);pointer-events:none}
+.hero-panel>*{position:relative}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:19px;color:var(--muted);font:12px var(--mono)}
+.panel-head span:last-child{color:var(--lime)}
+.hero-panel h2{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.045em;margin-bottom:9px}
+.panel-copy{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:23px}
+.pipeline{display:flex;flex-direction:column;gap:7px}
+.pipe{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:#10172f;font-size:14px;font-weight:660}
+.pipe small{margin-left:auto;font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.pipe em{font:700 14px var(--mono);font-style:normal;color:var(--lime)}
+.pipe:last-child{background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(34,197,94,.12));color:var(--ink);border-color:rgba(56,189,248,.65)}
+.pipe:last-child em{color:var(--lime)}.pipe:last-child small{color:#b9dfd0}
+.arrow-down{height:11px;color:var(--green);text-align:center;line-height:11px;font-size:17px}
+.panel-note{font-size:12px;color:var(--muted);margin-top:20px}
+.stats{margin-top:42px;border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:24px 24px 24px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:26px}
+.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.055em;line-height:1.15}
+.stat span{font-size:13px;color:var(--muted);display:block;margin-top:5px}
+section{padding:56px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.section-head h2{font-size:clamp(30px,4vw,48px);font-weight:780;letter-spacing:-.055em}
+.section-head p{font-size:15px;color:var(--muted);max-width:420px;line-height:1.5}
+.eyebrow{display:block;color:var(--green);font:700 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill-card{background:linear-gradient(145deg,rgba(15,23,42,.98),rgba(15,23,42,1));border:1px solid var(--line);border-radius:14px;padding:23px}
+.skill-icon{display:inline-grid;place-items:center;background:var(--light);color:var(--green);width:40px;height:40px;border-radius:9px;font:800 15px var(--mono);margin-bottom:16px}
+.skill-card h3{font-size:18px;letter-spacing:-.025em;margin-bottom:9px}
+.skill-card p{color:var(--muted);font-size:14px;line-height:1.55}
+.project-label{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.label{font-size:11px;line-height:1.2;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.025em;display:inline-flex;padding:6px 9px;border-radius:5px;background:var(--light);color:var(--green)}
+.label.neutral{background:rgba(148,163,184,.1);color:var(--muted)}
+.project-title{font-size:clamp(26px,3vw,39px);letter-spacing:-.05em;margin-bottom:9px}
+.project-sub{font-size:14px;color:var(--green);font-weight:680;margin-bottom:13px}
+.project-copy{font-size:15px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font:12px/1.45 var(--mono);padding:4px 8px;border:1px solid var(--line);background:rgba(15,23,42,.9);border-radius:6px;color:var(--muted)}
+details[open] summary{margin-bottom:10px}
+.project-grid{display:block;margin-top:18px}
+.project-card{background:linear-gradient(145deg,rgba(15,23,42,.98),rgba(15,23,42,1));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.game-media{background:var(--navy);min-height:230px;padding:18px 24px 11px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.racing-card{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+.racing-card:has(.game-media[hidden]){grid-template-columns:1fr}
+.racing-card .game-media{padding:24px;min-height:0;justify-content:center}
+.racing-card .screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+.racing-card .screens a{width:100%;aspect-ratio:526/296;border-radius:9px}
+.racing-card .screens a:first-child{grid-column:1/-1}
+.racing-card .screens img{object-fit:cover}
+.racing-reach{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(135deg,rgba(56,189,248,.13),rgba(59,130,246,.12));border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:13px 15px;margin-bottom:5px}
+.racing-reach div+div{padding-left:12px;border-left:1px solid var(--line)}
+.racing-reach b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.04em;color:var(--green)}
+.racing-reach span{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:4px}
+.reach-date{font-size:11px;color:var(--muted);margin-bottom:16px}
+.screens{display:flex;gap:10px;justify-content:center;align-items:start;min-height:214px}
+.screens a{flex:0 1 124px;width:124px;aspect-ratio:166/296;background:rgba(148,163,184,.08);border-radius:8px;overflow:hidden;box-shadow:0 4px 16px #0005;border:1px solid var(--line);position:relative}
+.screens a:hover{outline:2px solid var(--lime);outline-offset:2px}
+.screens img{width:100%;height:100%;object-fit:contain}
+.media-note{text-align:center;color:var(--muted);font-size:10px}
+.media-note a{text-decoration:underline;text-underline-offset:2px}
+.card-body{padding:24px;flex:1;display:flex;flex-direction:column}
+.card-body .project-title{font-size:28px}
+.card-body .project-copy{font-size:14px;margin-bottom:14px}
+.card-body h4{font-size:14px;letter-spacing:-.01em;margin-bottom:8px}
+.card-body ul{color:var(--muted);font-size:14px;line-height:1.55}
+.card-body .tags{margin-bottom:20px}
+.card-bottom{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:15px}
+.text-link{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:14px;font-weight:750;text-decoration:underline;text-decoration-color:rgba(56,189,248,.5);text-underline-offset:4px}
+.text-link:hover{text-decoration-color:var(--green)}
+.extra-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}
+.mini-card{background:linear-gradient(145deg,rgba(15,23,42,.98),rgba(15,23,42,1));border:1px solid var(--line);border-radius:14px;padding:23px;display:flex;flex-direction:column}
+.mini-card h3{font-size:21px;letter-spacing:-.035em;margin:4px 0 9px}
+.mini-card .project-sub{font-size:13px}
+.mini-card p,.mini-card li{font-size:14px;color:var(--muted);line-height:1.55}
+.mini-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.tech{background:radial-gradient(circle at top,rgba(15,23,42,.85),rgba(15,23,42,1));border-block:1px solid rgba(148,163,184,.18)}
+.tech-columns{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tech-group{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:22px}
+.tech-group h3{font-size:17px;letter-spacing:-.025em;margin-bottom:8px}
+.tech-group .tags{margin-top:10px}
+.exp-layout{display:grid;grid-template-columns:1.43fr .57fr;gap:26px}
+.exp-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:29px}
+.exp-item+.exp-item{border-top:1px solid var(--line);margin-top:23px;padding-top:23px}
+.exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.exp-top h3{font-size:21px;letter-spacing:-.035em}
+.date{font:12px var(--mono);color:var(--muted)}
+.org{font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px}
+.exp-item ul,.exp-item p{font-size:14px;color:var(--muted);line-height:1.6}
+.edu h3{font-size:17px;margin-bottom:4px}
+.edu p{font-size:14px;color:var(--muted)}
+.edu .exp-item+.exp-item{margin-top:18px;padding-top:18px}
+.edu .eyebrow{margin-bottom:15px}
+.contact-panel{background:radial-gradient(circle at 93% 0%,rgba(30,64,175,.22),transparent 65%),var(--navy);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.contact-panel h2{font-size:clamp(35px,5vw,55px);letter-spacing:-.06em;margin-bottom:12px}
+.contact-panel p{max-width:520px;color:var(--muted)}
+.contact-panel .eyebrow{color:var(--green)}
+.contact-links{display:grid;gap:8px}
+.contact-link{border:1px solid var(--line);padding:13px 15px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.contact-link:hover{background:var(--light);border-color:var(--green)}
+.contact-link small{font-size:12px;color:var(--muted)}
+.contact-link span:last-child{color:var(--lime);margin-left:auto}
+footer{padding:0 0 28px;color:var(--muted);font-size:12px}
+.footer-inner{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-inner a:hover{color:var(--green);text-decoration:underline}
+@media(max-width:950px){
+ .hero-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}
+ .nav-links{gap:15px}
+ .extra-grid{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:clamp(49px,8vw,77px)}
+ .wrap{width:calc(100% - 48px)}
+ .screens a{flex-basis:108px}
+}
+@media(max-width:680px){
+ html{scroll-padding-top:105px}
+ .wrap{width:calc(100% - 32px)}
+ .nav-inner{display:block;padding:11px 0 8px}
+ .identity{margin-bottom:9px}
+ .monogram{width:29px;height:29px;border-radius:7px;font-size:12px}
+ .nav-links{gap:0;justify-content:space-between;font-size:12px}
+ .nav-links .contact-nav{padding:4px 8px}
+ .hero{padding:37px 0 27px}
+ .hero-grid,.exp-layout,.contact-panel{grid-template-columns:1fr}
+ .hero-grid{gap:24px}
+ .hero h1{font-size:clamp(48px,12vw,70px)}
+ .hero-role{font-size:23px}
+ .hero-copy{font-size:16px}
+ .hero-panel{padding:20px}
+ .stats{margin-top:28px}
+ .stat{padding:17px 7px 17px 0}
+ .stat+.stat{padding-left:10px}
+ .stat b{font-size:23px}
+ .stat span{font-size:11px;line-height:1.4}
+ section{padding:35px 0}
+ .section-head{display:block;margin-bottom:18px}
+ .section-head p{margin-top:8px}
+ .skill-grid,.extra-grid,.tech-columns,.racing-card{grid-template-columns:1fr}
+ .racing-card .game-media{padding:16px}
+ .skill-grid{gap:10px}
+ .skill-card{padding:18px}
+ .card-body,.exp-card{padding:22px}
+ .screens a{flex-basis:108px}
+ .screens{min-height:180px}
+ .game-media{min-height:0;padding:16px}
+ .contact-panel{padding:25px;gap:20px}
+ .contact-link{font-size:13px;flex-wrap:wrap}
+ .contact-link small{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{
+ :root{--paper:#fff;--surface:#fff;--ink:#111;--muted:#333;--line:#bbb;--green:#075985;--lime:#166534;--light:#e8f4fa}
+ body{font-size:10pt;background:white}
+ .hero-role{background:none;-webkit-text-fill-color:var(--green);color:var(--green)}
+ .skill-card,.project-card,.mini-card,.tech,.tech-group,.exp-card{background:white!important;box-shadow:none}
+ .tag,.label,.racing-reach{background:#f2f5f7!important;color:#333;border-color:#bbb}
+ .racing-reach b{color:#075985}
+ .racing-reach div+div{border-color:#bbb}
+ .nav,.actions,.skip,.game-media,.hero-panel,.footer-inner,#contact .contact-link span:last-child{display:none!important}
+ .wrap{width:100%;max-width:none}
+ .hero{padding:12px 0}.hero-grid{display:block}.hero h1{font-size:32pt;letter-spacing:-.045em}.hero-role{font-size:17pt}.hero-copy{font-size:11pt}
+ .stats{margin-top:15px}.stat{padding:12px}.stat b{font-size:20pt}
+ section{padding:16px 0}.section-head{margin-bottom:12px}.section-head h2{font-size:21pt}.section-head p{font-size:10pt}
+ .skill-grid{grid-template-columns:repeat(4,1fr)}.skill-card{padding:9px}.skill-icon{display:none}
+ .skill-card h3{font-size:11pt}.skill-card p,.card-body li,.project-copy,.mini-card p,.mini-card li,.exp-item li,.exp-item p{font-size:9pt}
+ .card-body,.mini-card,.tech-group,.exp-card{padding:12px}
+ .racing-card{display:block}.tech-columns{grid-template-columns:1fr 1fr}.extra-grid{grid-template-columns:1fr 1fr 1fr}
+ .project-card,.mini-card,.tech-group,.exp-item,.skill-card{break-inside:avoid}
+ .project-title,.card-body .project-title{font-size:17pt}.project-sub{font-size:10pt}
+ .contact-panel{padding:12px;background:white;color:#111;display:block;border:1px solid #bbb}.contact-panel h2{font-size:20pt}.contact-panel p,.contact-link,.contact-link small{color:#333}.contact-links{display:flex;flex-wrap:wrap;margin-top:12px;gap:6px}.contact-link{padding:5px;border:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+ <div class="wrap nav-inner">
+  <a class="identity" href="#main" aria-label="Sheyda Shabani, home"><span class="monogram" aria-hidden="true">SS</span>Sheyda Shabani</a>
+  <nav class="nav-links" aria-label="Primary navigation">
+   <a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="contact-nav" href="#contact">Contact ↗</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+ <div class="hero">
+  <div class="wrap">
+   <div class="hero-grid">
+    <div>
+     <p class="kicker">Unity developer &amp; software engineer</p>
+     <h1>Sheyda<br>Shabani<span style="color:var(--green)">.</span></h1>
+     <p class="hero-role">Gameplay &amp; systems engineering</p>
+     <p class="hero-copy">I build maintainable Unity games and interactive systems in C#. My experience spans commercial mobile game development, modular gameplay design, platform integrations, and data-informed improvements to the player experience.</p>
+     <div class="actions">
+      <a class="btn primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+      <a class="btn outline" href="https://github.com/sheyda7764" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="btn outline" type="button" id="printButton">Print portfolio</button>
+     </div>
+    </div>
+    <aside class="hero-panel" aria-label="Engineering approach">
+     <div class="panel-head"><span>ENGINEERING APPROACH</span><span>Unity / C#</span></div>
+     <h2>From gameplay ideas to published mobile games.</h2>
+     <p class="panel-copy">I combine gameplay programming with mobile integration, troubleshooting, and data-informed iteration.</p>
+     <div class="pipeline">
+      <div class="pipe"><em>01</em> Implement gameplay <small>Unity / C#</small></div>
+      <div class="arrow-down" aria-hidden="true">↓</div>
+      <div class="pipe"><em>02</em> Integrate platforms <small>SDKs / UI</small></div>
+      <div class="arrow-down" aria-hidden="true">↓</div>
+      <div class="pipe"><em>03</em> Debug &amp; validate <small>Device / logs</small></div>
+      <div class="arrow-down" aria-hidden="true">↓</div>
+      <div class="pipe"><em>04</em> Release &amp; iterate <small>Analytics</small></div>
+     </div>
+     <p class="panel-note">Hands-on experience across the mobile development lifecycle.</p>
+    </aside>
+   </div>
+   <div class="stats" aria-label="Professional highlights">
+    <div class="stat"><b>5+ years</b><span>Unity &amp; C# development</span></div>
+    <div class="stat"><b>Android &amp; iOS</b><span>Mobile game production</span></div>
+    <div class="stat"><b>MSc</b><span>Software engineering · University of Tehran</span></div>
+   </div>
+  </div>
+ </div>
+
+ <section id="strengths" aria-labelledby="strengths-title" style="padding-top:24px">
+  <div class="wrap">
+   <div class="section-head"><h2 id="strengths-title">What I bring to a game team</h2></div>
+   <div class="skill-grid">
+    <article class="skill-card"><div class="skill-icon" aria-hidden="true">{ }</div><h3>Gameplay programming</h3><p>Player interactions, spawning, progression, adaptive game modes, and reusable runtime mechanics.</p></article>
+    <article class="skill-card"><div class="skill-icon" aria-hidden="true">{+}</div><h3>Modular C# design</h3><p>Reusable gameplay components, clean code, and practical application of software design patterns.</p></article>
+    <article class="skill-card"><div class="skill-icon" aria-hidden="true">✓</div><h3>Software quality</h3><p>Mobile build validation, native crash investigation, SDK troubleshooting and debugging.</p></article>
+    <article class="skill-card"><div class="skill-icon" aria-hidden="true">SDK</div><h3>Mobile production</h3><p>Build and release workflows, analytics instrumentation, monetization SDKs and cross-platform integration.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section id="work" aria-labelledby="work-title">
+  <div class="wrap">
+   <div class="section-head"><div><span class="eyebrow">Selected work</span><h2 id="work-title">Commercial games &amp; personal projects</h2></div><p>Published titles and independent Unity work, with an emphasis on hands-on development and technical contributions.</p></div>
+
+   <div class="project-grid">
+    <article class="project-card racing-card" id="classic-racing">
+     <div class="game-media">
+      <div class="screens">
+       <a href="https://cafebazaar.ir/app/com.kingkodestudio.classicracing" target="_blank" rel="noopener noreferrer" aria-label="Classic Racing race screenshot — Cafe Bazaar"><img loading="lazy" decoding="async" src="https://play-lh.googleusercontent.com/Jt-Dm3_xm6uiAStX3pufonxpWoM53sxIfzk7PBCDUvgsci4DcZRmlpr9t7VzuuyN3fskWIE5JQvWF7lwMLeJulA=w526-h296" alt="Classic Racing drag race with red and blue classic cars" width="526" height="296"></a>
+       <a href="https://cafebazaar.ir/app/com.kingkodestudio.classicracing" target="_blank" rel="noopener noreferrer" aria-label="Classic Racing customization — Cafe Bazaar"><img loading="lazy" decoding="async" src="https://play-lh.googleusercontent.com/heHm3sIibRCJi-4yoRtpPe1Fu6Zc2XhpKroFTw8HrRuXmrVTd3eK4aW_Zo9b1PG3OrrTUoSk8BOMPSYbuB7-CQ=w526-h296" alt="Classic Racing customization options for vintage cars" width="526" height="296"></a>
+       <a href="https://cafebazaar.ir/app/com.kingkodestudio.classicracing" target="_blank" rel="noopener noreferrer" aria-label="Classic Racing classic cars — Cafe Bazaar"><img loading="lazy" decoding="async" src="https://play-lh.googleusercontent.com/ifxGY4Vo7XekTkkeEOFrNWee5V5CLvNlFIKJw1wBwxBMs-jMvkUQta7p0HXUVE_zuNq7Al2YyuTUSn_VoZdL_A=w526-h296" alt="Classic Racing red classic muscle car" width="526" height="296"></a>
+      </div>
+      <p class="media-note">Official store imagery · <a href="https://play.google.com/store/apps/details?id=com.kingkodestudio.classicracing" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+     </div>
+     <div class="card-body">
+      <div class="project-label"><span class="label">Commercial · Published</span></div>
+      <h3 class="project-title">Classic Racing</h3>
+      <p class="project-sub">3D mobile drag racing · Unity / C#</p>
+      <p class="project-copy">A story-driven mobile drag racing game featuring classic car collections, vehicle upgrades and customization, and competitive racing. My contribution includes native Android payment integration and mobile SDK troubleshooting.</p>
+      <div class="racing-reach" aria-label="Public product reach, December 2026">
+       <div><b>480K</b><span>Cafe Bazaar installs</span></div>
+       <div><b>1M+</b><span>Google Play downloads</span></div>
+      </div>
+      <p class="reach-date">Public store figures · Dec 2026</p>
+      <h4>Technical contributions</h4>
+      <ul>
+       <li>Integrated BazaarPay into the Unity Android project through a custom native Android bridge.</li>
+       <li>Connected the C# purchase flow to the native checkout activity, including authentication and payment navigation.</li>
+       <li>Resolved Android dependency and compatibility issues affecting the payment integration.</li>
+       <li>Investigated native checkout UI behavior across Android theme modes to improve integration reliability.</li>
+      </ul>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Android</span><span class="tag">Native SDK Integration</span><span class="tag">BazaarPay</span><span class="tag">Payment workflows</span></div>
+      <div class="card-bottom"><a class="text-link" href="https://cafebazaar.ir/app/com.kingkodestudio.classicracing" target="_blank" rel="noopener noreferrer">View on Cafe Bazaar ↗</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.kingkodestudio.classicracing" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></div>
+     </div>
+    </article>
+   </div>
+
+   <div class="extra-grid">
+    <article class="mini-card">
+     <span class="eyebrow">Published game</span><h3>Attention Trainer</h3><p class="project-sub">Adaptive gameplay &amp; runtime design patterns</p>
+     <p>A fast-paced reaction and focus game based on a Whack-a-Mole-style loop.</p>
+     <ul><li>Adaptive difficulty based on player performance.</li><li>Command-based enemy spawning and Factory-based game modes.</li><li>Visitor-based power-up flow; Strategy and State patterns for enemy behavior.</li></ul>
+     <div class="mini-links"><a class="text-link" href="https://www.aparat.com/v/rzupt9j" target="_blank" rel="noopener noreferrer">Gameplay ↗</a><a class="text-link" href="https://cafebazaar.ir/app/com.Roocha.TapTap" target="_blank" rel="noopener noreferrer">Bazaar ↗</a></div>
+    </article>
+    <article class="mini-card">
+     <span class="eyebrow">Applied Unity project</span><h3>Maghzineh</h3><p class="project-sub">Five interactive assessment modules</p>
+     <p>Developed Unity games for a clinical assessment platform, with performance data integrated into its user-profile and analytics workflows.</p>
+     <ul><li>Implemented tasks for attention, memory, inhibition, visuospatial processing and sustained focus.</li><li>Connected game interactions with platform data and reporting requirements.</li></ul>
+     <div class="mini-links"><a class="text-link" href="https://clinic.maghzineh.ir/" target="_blank" rel="noopener noreferrer">Visit platform ↗</a></div>
+    </article>
+    <article class="mini-card">
+     <span class="eyebrow">Personal experiments</span><h3>Unity prototypes &amp; tooling</h3><p class="project-sub">Exploration beyond commercial gameplay</p>
+     <p>Smaller technical experiments with custom gameplay mechanics, debugging, build workflows, and 3D math.</p>
+     <ul><li>Camera and field-of-view experiments.</li><li>Pathfinding pattern exploration.</li><li>Editor and development tooling.</li></ul>
+     <div class="mini-links"><a class="text-link" href="https://drive.google.com/file/d/1PNC7bifpEb3ia5LTHoxn9cdZXHHOPOE0/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Watch demo ↗</a><a class="text-link" href="https://github.com/sheyda7764" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="skills" class="tech" aria-labelledby="skills-title">
+  <div class="wrap">
+   <div class="section-head"><div><span class="eyebrow">Technical skills</span><h2 id="skills-title">My development stack</h2></div><p>Tools and technologies used across gameplay engineering, integration, and production support.</p></div>
+   <div class="tech-columns">
+    <article class="tech-group"><h3>Core development &amp; gameplay</h3><div class="tags"><span class="tag">Unity 2D &amp; 3D</span><span class="tag">C#</span><span class="tag">Async/await</span><span class="tag">Gameplay systems</span><span class="tag">Unity UI</span><span class="tag">DOTween</span></div></article>
+    <article class="tech-group"><h3>Software architecture &amp; quality</h3><div class="tags"><span class="tag">Modular C#</span><span class="tag">Clean code</span><span class="tag">Command</span><span class="tag">Factory</span><span class="tag">Visitor</span><span class="tag">Strategy</span><span class="tag">State</span><span class="tag">Debugging</span></div></article>
+    <article class="tech-group"><h3>Data, monetization &amp; platform SDKs</h3><div class="tags"><span class="tag">Firebase Analytics / GA4</span><span class="tag">Crashlytics</span><span class="tag">AppsFlyer</span><span class="tag">AppLovin MAX</span><span class="tag">Facebook Audience Network</span><span class="tag">GameAnalytics</span><span class="tag">Google Play Billing</span><span class="tag">RuStore Pay</span><span class="tag">BazaarPay</span><span class="tag">BigQuery / SQL</span></div></article>
+    <article class="tech-group"><h3>Builds, debugging &amp; collaboration</h3><div class="tags"><span class="tag">Android / iOS</span><span class="tag">IL2CPP</span><span class="tag">Unity Editor tools</span><span class="tag">SDK troubleshooting</span><span class="tag">Git / GitHub</span><span class="tag">Plastic SCM</span><span class="tag">Release validation</span></div></article>
+   </div>
+  </div>
+ </section>
+
+ <section id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+   <div class="section-head"><div><span class="eyebrow">Professional background</span><h2 id="experience-title">Experience &amp; education</h2></div></div>
+   <div class="exp-layout">
+    <article class="exp-card">
+     <div class="exp-item">
+      <div class="exp-top"><h3>Unity Development</h3><span class="date">2020 – Present</span></div>
+      <p class="org">KingKodeStudio</p>
+      <ul><li>Developed and supported Unity-based mobile games through prototyping, production, testing and publishing.</li><li>Worked across gameplay systems, third-party SDK integration, logging, analytics, platform builds and technical troubleshooting.</li><li>Collaborated with designers, artists, QA and other developers to translate requirements into maintainable implementations.</li><li>Advanced from Unity developer to senior development responsibilities and later Assistant CPO; my focus here is engineering and technical contributions.</li></ul>
+     </div>
+     <div class="exp-item">
+      <div class="exp-top"><h3>Independent Unity Developer</h3><span class="date">2023 – Present</span></div>
+      <p class="org">Personal development</p>
+      <ul><li>Designing and implementing gameplay systems, prototypes and tools in Unity and C#.</li><li>Exploring reusable gameplay patterns, camera systems, pathfinding and development tooling.</li></ul>
+     </div>
+     <div class="exp-item">
+      <div class="exp-top"><h3>Research Assistant</h3><span class="date">2018 – 2021</span></div>
+      <p class="org">University of Tehran</p>
+      <p>Developed experimental Unity applications, agent-based simulations and data-collection workflows. Co-authored an <a class="text-link" href="https://ieeexplore.ieee.org/document/9375283" target="_blank" rel="noopener noreferrer">IEEE publication ↗</a> and received first prize at the International Video Game Symposium (2020).</p>
+     </div>
+    </article>
+    <aside class="exp-card edu">
+     <span class="eyebrow">Education</span>
+     <div class="exp-item"><h3>Master’s · Software Engineering</h3><p>University of Tehran</p><p class="date">2018 – 2021</p></div>
+     <div class="exp-item"><h3>Bachelor’s · Software Engineering</h3><p>Imam Khomeini International University</p><p class="date">2013 – 2016</p></div>
+     <div class="exp-item"><span class="eyebrow">English</span><h3>IELTS Academic · 8.0</h3><p>Advanced professional and academic English.</p></div>
+     <div class="exp-item"><span class="eyebrow">Further work</span><a class="text-link" href="https://sheyda7764.github.io/SheydaShabani-Portfolio/" target="_blank" rel="noopener noreferrer">Academic portfolio ↗</a></div>
+    </aside>
+   </div>
+  </div>
+ </section>
+ <section id="contact" aria-labelledby="contact-title" style="padding-top:14px">
+  <div class="wrap contact-panel">
+   <div><span class="eyebrow">Contact</span><h2 id="contact-title">Let’s build something.</h2><p>Interested in Unity developer and gameplay programming opportunities, particularly teams that value maintainable software, thoughtful engineering and high-quality player experiences.</p></div>
+   <div class="contact-links">
+    <a class="contact-link" href="mailto:s.shabaniroochi@gmail.com"><span>Email</span><small>s.shabaniroochi@gmail.com</small><span aria-hidden="true">↗</span></a>
+    <a class="contact-link" href="https://www.linkedin.com/in/sheydashabani" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>sheydashabani</small><span aria-hidden="true">↗</span></a>
+    <a class="contact-link" href="https://github.com/sheyda7764" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>sheyda7764</small><span aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Sheyda Shabani</span><span>Commercial game screenshots belong to their respective publishers. <a href="#main">Back to top ↑</a></span></div></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("printButton").addEventListener("click",()=>window.print());
+// Hide unavailable screenshots without exposing broken image UI.
+document.querySelectorAll(".screens img").forEach(img=>{
+ const hide=()=>{img.closest("a").hidden=true;const group=img.closest(".screens");if([...group.querySelectorAll("a")].every(a=>a.hidden))group.closest(".game-media").hidden=true;};
+ img.addEventListener("error",hide);
+ if(img.complete&&!img.naturalWidth)hide();
+});
+</script>
+</body>
+</html>
